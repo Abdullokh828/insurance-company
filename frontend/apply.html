@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeLine Insurance | Онлайн-заявка</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>SafeLine</strong><small>insurance</small></span></a>
+    <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a><a href="services.html">Услуги</a><a href="apply.html" class="active">Заявка</a><a href="admin.html">Админ</a><a href="login.html" data-auth-link>Вход</a>
+    </nav>
+  </header>
+  <main class="page-shell narrow">
+    <section class="page-title">
+      <span class="eyebrow">Онлайн-оформление</span>
+      <h1>Заявка на страхование</h1>
+      <p>Заполните данные страхователя. После отправки появится понятный статус обработки.</p>
+    </section>
+    <form class="form-card js-api-form" data-action="application" novalidate>
+      <div class="form-status" role="status" aria-live="polite"></div>
+      <div class="form-grid">
+        <label>Страховая услуга
+          <select name="serviceId" required>
+            <option value="">Выберите услугу</option>
+            <option>КАСКО Премиум</option>
+            <option>Медицинская защита</option>
+            <option>Дом под защитой</option>
+          </select>
+        </label>
+        <label>ФИО страхователя
+          <input name="fullName" type="text" placeholder="Иванов Иван Иванович" required>
+        </label>
+        <label>Дата рождения
+          <input name="birthDate" type="date" required>
+        </label>
+        <label>Телефон
+          <input name="phone" type="tel" placeholder="+996 700 000 000" required>
+        </label>
+        <label>Email
+          <input name="email" type="email" placeholder="client@example.com" required>
+        </label>
+        <label>Адрес проживания
+          <input name="address" type="text" placeholder="Город, улица, дом" required>
+        </label>
+      </div>
+      <label>Паспортные данные
+        <textarea name="passportNumber" rows="4" placeholder="Серия, номер, кем и когда выдан" required></textarea>
+      </label>
+      <label>Комментарий
+        <textarea name="comment" rows="3" placeholder="Дополнительная информация по заявке"></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        <button class="btn btn-ghost" type="reset">Очистить</button>
+      </div>
+    </form>
+  </main>
+  <footer class="site-footer"><p>© 2026 SafeLine Insurance</p><div class="footer-links"><a href="services.html">Услуги</a><a href="admin.html">Админ</a></div></footer>
+</body>
+</html>

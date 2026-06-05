@@ -1,0 +1,78 @@
+CREATE DATABASE IF NOT EXISTS insurance_system
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE insurance_system;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(100) NOT NULL,
+  last_name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  phone VARCHAR(40) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('client', 'admin') NOT NULL DEFAULT 'client',
+  is_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS insurance_services (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(160) NOT NULL UNIQUE,
+  description TEXT NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  price DECIMAL(12, 2) NOT NULL,
+  duration_months INT NOT NULL,
+  conditions TEXT NOT NULL,
+  required_documents TEXT NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS applications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  service_id INT NOT NULL,
+  full_name VARCHAR(220) NOT NULL,
+  birth_date DATE NOT NULL,
+  passport_number VARCHAR(80) NOT NULL,
+  phone VARCHAR(40) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  address VARCHAR(255) NOT NULL,
+  comment TEXT NULL,
+  status ENUM('pending', 'approved', 'rejected', 'issued') NOT NULL DEFAULT 'pending',
+  rejection_reason TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_applications_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_applications_service FOREIGN KEY (service_id) REFERENCES insurance_services(id)
+);
+
+CREATE TABLE IF NOT EXISTS policies (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  application_id INT NOT NULL UNIQUE,
+  user_id INT NOT NULL,
+  service_id INT NOT NULL,
+  policy_number VARCHAR(60) NOT NULL UNIQUE,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  premium_amount DECIMAL(12, 2) NOT NULL,
+  status ENUM('active', 'expired', 'cancelled') NOT NULL DEFAULT 'active',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_policies_application FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE CASCADE,
+  CONSTRAINT fk_policies_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_policies_service FOREIGN KEY (service_id) REFERENCES insurance_services(id)
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(160) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  message TEXT NOT NULL,
+  status ENUM('new', 'read', 'closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

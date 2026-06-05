@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeLine Insurance | Вход</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>SafeLine</strong><small>insurance</small></span></a>
+    <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a><a href="services.html">Услуги</a><a href="apply.html">Заявка</a><a href="admin.html">Админ</a><a href="login.html" class="active" data-auth-link>Вход</a>
+    </nav>
+  </header>
+  <main class="auth-shell">
+    <section class="auth-copy">
+      <span class="eyebrow">Личный кабинет</span>
+      <h1>Вход для клиентов и администраторов</h1>
+      <p>После авторизации пользователь попадает в свой кабинет, а администратор получает доступ к управлению заявками.</p>
+    </section>
+    <form class="form-card auth-card js-api-form" data-action="login" novalidate>
+      <div class="form-status" role="status" aria-live="polite"></div>
+      <label>Email
+        <input type="email" name="email" placeholder="admin@insurance.local" required>
+      </label>
+      <label>Пароль
+        <input type="password" name="password" placeholder="Введите пароль" required minlength="6">
+      </label>
+      <button class="btn btn-primary full" type="submit">Войти</button>
+      <p class="form-note">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+    </form>
+  </main>
+</body>
+</html>

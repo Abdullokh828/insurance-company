@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeLine Insurance | Услуги</title>
+  <link rel="stylesheet" href="css/style.css">
+<script src="js/api.js" defer></script>
+<script src="js/services.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>SafeLine</strong><small>insurance</small></span></a>
+    <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="services.html" class="active">Услуги</a>
+      <a href="apply.html">Заявка</a>
+      <a href="admin.html">Админ</a>
+      <a href="login.html" data-auth-link>Вход</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-title">
+      <span class="eyebrow">Каталог страхования</span>
+      <h1>Страховые услуги</h1>
+      <p>Подберите продукт по категории, стоимости и сроку действия. Карточки адаптированы для быстрого сравнения.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Фильтры услуг">
+      <div class="search-field">
+        <label for="serviceSearch">Поиск</label>
+        <input id="serviceSearch" type="search" placeholder="Например: авто, медицина, дом">
+      </div>
+      <div class="segmented" aria-label="Категория">
+        <button type="button" class="active" data-filter="all">Все</button>
+        <button type="button" data-filter="Авто">Авто</button>
+        <button type="button" data-filter="Здоровье">Здоровье</button>
+        <button type="button" data-filter="Имущество">Имущество</button>
+      </div>
+    </section>
+
+    <section class="service-grid catalogue" id="servicesGrid">
+      <article class="service-card" data-category="Авто">
+        <div class="service-card-top"><span class="service-icon">A</span><span class="pill">Авто</span></div>
+        <h2>КАСКО Премиум</h2>
+        <p>Полная защита автомобиля от ДТП, угона, пожара и природных рисков.</p>
+        <ul class="check-list">
+          <li>Эвакуатор и аварийный комиссар</li>
+          <li>Ремонт у партнеров без ожидания</li>
+        </ul>
+        <div class="service-meta"><span>18 900 сом</span><span>12 месяцев</span></div>
+        <div class="card-actions"><a class="btn btn-secondary" href="service-details.html">Подробнее</a><a class="btn btn-primary" href="apply.html">Оформить</a></div>
+      </article>
+      <article class="service-card" data-category="Здоровье">
+        <div class="service-card-top"><span class="service-icon">H</span><span class="pill">Здоровье</span></div>
+        <h2>Медицинская защита</h2>
+        <p>Консультации, диагностика, экстренная помощь и частичная компенсация лекарств.</p>
+        <ul class="check-list">
+          <li>Круглосуточная линия врача</li>
+          <li>Партнерские клиники в городе</li>
+        </ul>
+        <div class="service-meta"><span>9 500 сом</span><span>12 месяцев</span></div>
+        <div class="card-actions"><a class="btn btn-secondary" href="service-details.html">Подробнее</a><a class="btn btn-primary" href="apply.html">Оформить</a></div>
+      </article>
+      <article class="service-card" data-category="Имущество">
+        <div class="service-card-top"><span class="service-icon">P</span><span class="pill">Имущество</span></div>
+        <h2>Дом под защитой</h2>
+        <p>Страхование квартиры, дома и личного имущества от бытовых и внешних рисков.</p>
+        <ul class="check-list">
+          <li>Пожар, протечки и кража</li>
+          <li>Быстрый расчет выплаты</li>
+        </ul>
+        <div class="service-meta"><span>6 700 сом</span><span>12 месяцев</span></div>
+        <div class="card-actions"><a class="btn btn-secondary" href="service-details.html">Подробнее</a><a class="btn btn-primary" href="apply.html">Оформить</a></div>
+      </article>
+      <article class="service-card" data-category="Авто">
+        <div class="service-card-top"><span class="service-icon">O</span><span class="pill">Авто</span></div>
+        <h2>ОСАГО Стандарт</h2>
+        <p>Обязательная защита гражданской ответственности владельца автомобиля.</p>
+        <ul class="check-list">
+          <li>Онлайн-оформление</li>
+          <li>Электронный полис</li>
+        </ul>
+        <div class="service-meta"><span>3 200 сом</span><span>12 месяцев</span></div>
+        <div class="card-actions"><a class="btn btn-secondary" href="service-details.html">Подробнее</a><a class="btn btn-primary" href="apply.html">Оформить</a></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 SafeLine Insurance</p>
+    <div class="footer-links"><a href="index.html">Главная</a><a href="apply.html">Заявка</a><a href="contacts.html">Контакты</a></div>
+  </footer>
+</body>
+</html>
